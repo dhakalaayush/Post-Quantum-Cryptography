@@ -18,16 +18,16 @@ print("Server listening on 127.0.0.1:65432")
 conn, addr = server_socket.accept()
 print(f"Client connected from {addr}")
 
-# Send the Public Key over the network
+# Server sends the public key over the network
 print(f"Sending Public Key ({len(public_key)} bytes) over TCP...")
 conn.sendall(public_key)
 
-# Wait for the Client to reply with the Ciphertext
+# Server waits for the client to reply with the ciphertext
 print("Waiting for Client Ciphertext...")
 ciphertext = conn.recv(2048) # Buffer size large enough for the 1088 byte ciphertext
 print(f"Received Ciphertext ({len(ciphertext)} bytes).")
 
-# Decapsulate to get the shared secret
+# Server decapsulates the ciphertext to get the shared secret
 shared_secret = kem.decap_secret(ciphertext)
 print("\nSecret decapsulated. Ready for AES-256 data transmission.")
 
